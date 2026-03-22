@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Cryptography Lab</title>
+  <meta
+    name="description"
+    content="Interactive Cryptography Lab — explore classical and modern cryptography through encryption, decryption, visualization, attack simulation, mathematical explanations, and guided learning."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative background -->
+  <div class="bg-grid"></div>
+  <div class="bg-gradient bg-gradient-1"></div>
+  <div class="bg-gradient bg-gradient-2"></div>
+  <div class="bg-gradient bg-gradient-3"></div>
+
+  <!-- Accessibility -->
+  <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+  <!-- =====================================================
+       Compact Header
+       ===================================================== -->
+  <header class="app-header glass compact-header">
+    <div class="brand-wrap compact-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" class="brand-svg">
+          <defs>
+            <linearGradient id="brandGradientCompact" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#00E5FF"></stop>
+              <stop offset="100%" stop-color="#7A3CFF"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="8" y="8" width="48" height="48" rx="15" fill="url(#brandGradientCompact)"></rect>
+          <path d="M22 29V24C22 18.48 26.48 14 32 14C37.52 14 42 18.48 42 24V29" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <rect x="18" y="28" width="28" height="21" rx="7" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="3"></rect>
+          <circle cx="32" cy="38" r="3" fill="#fff"></circle>
+          <path d="M32 41V44" stroke="#fff" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <div class="brand-text">
+        <h1>Interactive Cryptography Lab</h1>
+        <p>Learn, explore, visualize, compare, and test cryptographic systems.</p>
+      </div>
+    </div>
+
+    <div class="header-tools compact-tools">
+      <div class="search-shell compact-search">
+        <div class="search-input-wrap">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.44 4.44 1.41-1.41-4.44-4.44A6.5 6.5 0 0 0 10.5 4Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="algorithmSearch"
+            placeholder="Search algorithms, formulas, attacks, sections..."
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="icon-button" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+
+      <button id="openGlossaryBtn" class="ghost-btn compact-glossary-btn" type="button">
+        Glossary
+      </button>
+
+      <button id="themeToggle" class="theme-toggle compact-theme-toggle" type="button" aria-label="Toggle theme">
+        <span class="toggle-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="theme-icon-svg">
+            <path d="M21 12.79A9 9 0 0 1 11.21 3c0-.34.02-.67.06-1A9 9 0 1 0 22 12.73c-.33.04-.66.06-1 .06Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="theme-text">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       Top Section Navigation
+       ===================================================== -->
+  <nav class="section-switcher glass" aria-label="Main application sections">
+    <button class="section-tab active" type="button" data-view-target="overviewView">Overview</button>
+    <button class="section-tab" type="button" data-view-target="algorithmsView">Algorithms</button>
+    <button class="section-tab" type="button" data-view-target="playgroundView">Cryptography Playground</button>
+    <button class="section-tab" type="button" data-view-target="attacksView">Attack Simulator</button>
+    <button class="section-tab" type="button" data-view-target="keyExchangeView">Key Exchange</button>
+    <button class="section-tab" type="button" data-view-target="securityView">Security Analysis</button>
+    <button class="section-tab" type="button" data-view-target="comparisonView">Comparison Matrix</button>
+  </nav>
+
+  <main class="app-container">
+    <!-- =====================================================
+         Overview View
+         ===================================================== -->
+    <section id="overviewView" class="app-view active">
+      <div class="hero-grid">
+        <div class="hero-card glass">
+          <div class="hero-badge">Interactive Browser Learning Platform</div>
+          <h2>Study cryptography through mathematics, visualization, guided walkthroughs, key generation, and attack simulations.</h2>
+          <p>
+            This platform combines a cryptography playground with theory, formulas, security analysis,
+            key generation, guided learning overlays, comparison tools, and attack demonstrations to help users
+            understand both how algorithms work and how secure they really are.
+          </p>
+
+          <div class="hero-highlights">
+            <div class="metric-card">
+              <strong>15+</strong>
+              <span>Algorithms</span>
+            </div>
+            <div class="metric-card">
+              <strong>Step-by-Step</strong>
+              <span>Visualization</span>
+            </div>
+            <div class="metric-card">
+              <strong>Attack Demos</strong>
+              <span>Security Learning</span>
+            </div>
+            <div class="metric-card">
+              <strong>Math + Theory</strong>
+              <span>Educational Focus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card glass">
+          <div class="hero-card-header">
+            <h3>Platform Overview</h3>
+            <span class="status-chip recommended">Learning Focused</span>
+          </div>
+
+          <div class="overview-grid-mini">
+            <div class="info-note info-note-good">
+              <strong>Practical Browser Algorithms</strong>
+              <p>Classical ciphers, RC4, and AES are implemented directly for interactive browser learning.</p>
+            </div>
+
+            <div class="info-note info-note-warn">
+              <strong>Educational Mathematical Demos</strong>
+              <p>RSA, ElGamal, ECC, DES, 3DES, and Diffie–Hellman are shown as educational or mathematical browser demonstrations where appropriate.</p>
+            </div>
+
+            <div class="info-note">
+              <strong>Learning Outcome</strong>
+              <p>Understand required inputs, generate parameters, observe internal steps, compare security levels, and learn where each technique fits in real-world cryptography.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Quick Start</h2>
+          <p>Jump directly into different parts of the learning workflow.</p>
+        </div>
+
+        <div class="quick-start-grid">
+          <button class="feature-card feature-nav-card glass" data-jump-view="algorithmsView" type="button">
+            <h3>Browse Algorithms</h3>
+            <p>Explore classical, modern, and public-key systems through categorized visual cards.</p>
+          </button>
+
+          <button class="feature-card feature-nav-card glass" data-jump-view="playgroundView" type="button">
+            <h3>Open Playground</h3>
+            <p>Encrypt and decrypt messages while studying formulas, workflow steps, and examples.</p>
+          </button>
+
+          <button class="feature-card feature-nav-card glass" data-jump-view="attacksView" type="button">
+            <h3>Run Attack Simulations</h3>
+            <p>Observe brute force, frequency analysis, and weakness demonstrations in action.</p>
+          </button>
+
+          <button class="feature-card feature-nav-card glass" data-jump-view="keyExchangeView" type="button">
+            <h3>Study Key Exchange</h3>
+            <p>Watch Diffie–Hellman derive a shared secret through guided animated steps.</p>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- =====================================================
+         Algorithms View
+         ===================================================== -->
+    <section id="algorithmsView" class="app-view">
+      <div class="section-heading">
+        <h2>Algorithm Explorer</h2>
+        <p>Select any algorithm card to load it into the playground. Cards show category, security posture, and educational purpose.</p>
+      </div>
+
+      <div class="category-stack">
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Classical Cryptography</h3>
+            <span class="status-chip">Foundational</span>
+          </div>
+
+          <div class="algorithm-card-grid explorer-grid">
+            <button class="algo-card explorer-card active" data-algo="caesar" data-search="caesar shift classical substitution brute force frequency">
+              <span class="explorer-card-title">Caesar Cipher</span>
+              <span class="explorer-card-meta">Shift-based substitution cipher</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-danger">Weak</span>
+                <span class="algo-badge badge-blue">Educational</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="monoalphabetic" data-search="monoalphabetic substitution alphabet frequency analysis permutation">
+              <span class="explorer-card-title">Monoalphabetic Cipher</span>
+              <span class="explorer-card-meta">Fixed substitution alphabet</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-danger">Broken</span>
+                <span class="algo-badge badge-blue">Educational</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="affine" data-search="affine modular arithmetic substitution inverse">
+              <span class="explorer-card-title">Affine Cipher</span>
+              <span class="explorer-card-meta">Linear transformation mod 26</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-danger">Weak</span>
+                <span class="algo-badge badge-orange">Historic</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="playfair" data-search="playfair digraph matrix keyword classical">
+              <span class="explorer-card-title">Playfair Cipher</span>
+              <span class="explorer-card-meta">Pair-based 5×5 matrix cipher</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-orange">Historic</span>
+                <span class="algo-badge badge-yellow">Obsolete</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="vigenere" data-search="vigenere keyword polyalphabetic kasiski">
+              <span class="explorer-card-title">Vigenère Cipher</span>
+              <span class="explorer-card-meta">Keyword-based polyalphabetic substitution</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-orange">Historic</span>
+                <span class="algo-badge badge-yellow">Pattern Weakness</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="hill" data-search="hill matrix linear algebra determinant inverse">
+              <span class="explorer-card-title">Hill Cipher</span>
+              <span class="explorer-card-meta">Matrix multiplication over mod 26</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-orange">Historic</span>
+                <span class="algo-badge badge-blue">Math Focus</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Transposition Ciphers</h3>
+            <span class="status-chip">Position Based</span>
+          </div>
+
+          <div class="algorithm-card-grid explorer-grid">
+            <button class="algo-card explorer-card" data-algo="railfence" data-search="rail fence zigzag rails transposition">
+              <span class="explorer-card-title">Rail Fence Cipher</span>
+              <span class="explorer-card-meta">Zigzag transposition across rails</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-danger">Weak</span>
+                <span class="algo-badge badge-blue">Visual</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="columnar" data-search="columnar transposition keyword grid columns">
+              <span class="explorer-card-title">Columnar Transposition</span>
+              <span class="explorer-card-meta">Keyword-based column reordering</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-danger">Weak</span>
+                <span class="algo-badge badge-orange">Historic</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Modern Symmetric Encryption</h3>
+            <span class="status-chip recommended">System Security</span>
+          </div>
+
+          <div class="algorithm-card-grid explorer-grid">
+            <button class="algo-card explorer-card" data-algo="des" data-search="des feistel block cipher deprecated legacy">
+              <span class="explorer-card-title">DES</span>
+              <span class="explorer-card-meta">Historic Feistel block cipher</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-yellow">Deprecated</span>
+                <span class="algo-badge badge-blue">Demo</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="3des" data-search="3des triple des legacy feistel deprecated">
+              <span class="explorer-card-title">3DES</span>
+              <span class="explorer-card-meta">Triple-stage DES-based encryption</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-yellow">Legacy</span>
+                <span class="algo-badge badge-blue">Demo</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="aes" data-search="aes modern symmetric secure recommended">
+              <span class="explorer-card-title">AES</span>
+              <span class="explorer-card-meta">Modern standard symmetric encryption</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-success">Modern</span>
+                <span class="algo-badge badge-success">Recommended</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="rc4" data-search="rc4 stream cipher xor deprecated biased">
+              <span class="explorer-card-title">RC4</span>
+              <span class="explorer-card-meta">Historic stream cipher</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-yellow">Deprecated</span>
+                <span class="algo-badge badge-danger">Insecure</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Public Key Cryptography</h3>
+            <span class="status-chip">Asymmetric</span>
+          </div>
+
+          <div class="algorithm-card-grid explorer-grid">
+            <button class="algo-card explorer-card" data-algo="rsa" data-search="rsa public key modular exponentiation factoring demo">
+              <span class="explorer-card-title">RSA</span>
+              <span class="explorer-card-meta">Public-key encryption via modular exponentiation</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-success">Still Used</span>
+                <span class="algo-badge badge-blue">Educational Demo</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="elgamal" data-search="elgamal public key discrete logarithm randomness demo">
+              <span class="explorer-card-title">ElGamal</span>
+              <span class="explorer-card-meta">Probabilistic public-key encryption</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-blue">Educational Demo</span>
+                <span class="algo-badge badge-yellow">Parameter Sensitive</span>
+              </div>
+            </button>
+
+            <button class="algo-card explorer-card" data-algo="ecc" data-search="ecc elliptic curve cryptography point multiplication ecdh demo">
+              <span class="explorer-card-title">ECC</span>
+              <span class="explorer-card-meta">Elliptic curve based public-key cryptography</span>
+              <div class="explorer-card-footer">
+                <span class="algo-badge badge-success">Modern</span>
+                <span class="algo-badge badge-blue">Educational Demo</span>
+              </div>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Playground View
+         ===================================================== -->
+    <section id="playgroundView" class="app-view">
+      <div class="section-heading">
+        <h2>Cryptography Playground</h2>
+        <p>Encrypt, decrypt, inspect formulas, generate sample keys, and visualize transformations step by step.</p>
+      </div>
+
+      <div class="playground-shell">
+        <div class="playground-main">
+          <section class="panel glass">
+            <div class="panel-header">
+              <h3>Playground Controls</h3>
+              <span class="status-chip">Interactive Lab</span>
+            </div>
+
+            <div class="playground-topbar">
+              <div class="control-block">
+                <label class="field-label" for="algorithmSelect">Selected Algorithm</label>
+                <select id="algorithmSelect" class="field-control">
+                  <optgroup label="Classical Substitution Ciphers">
+                    <option value="caesar">Caesar Cipher</option>
+                    <option value="monoalphabetic">Monoalphabetic Cipher</option>
+                    <option value="affine">Affine Cipher</option>
+                    <option value="playfair">Playfair Cipher</option>
+                    <option value="vigenere">Vigenère Cipher</option>
+                    <option value="hill">Hill Cipher</option>
+                  </optgroup>
+                  <optgroup label="Transposition Ciphers">
+                    <option value="railfence">Rail Fence Cipher</option>
+                    <option value="columnar">Columnar Transposition Cipher</option>
+                  </optgroup>
+                  <optgroup label="Modern Symmetric Encryption">
+                    <option value="des">DES</option>
+                    <option value="3des">3DES</option>
+                    <option value="aes">AES</option>
+                    <option value="rc4">RC4</option>
+                  </optgroup>
+                  <optgroup label="Public Key Cryptography">
+                    <option value="rsa">RSA</option>
+                    <option value="elgamal">ElGamal</option>
+                    <option value="ecc">Elliptic Curve Cryptography (ECC)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="control-block">
+                <label class="field-label">Mode</label>
+                <div class="segmented-control">
+                  <button class="mode-btn active" data-mode="encrypt" type="button">Encrypt</button>
+                  <button class="mode-btn" data-mode="decrypt" type="button">Decrypt</button>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <label class="field-label">Educational Mode</label>
+                <label class="switch-control">
+                  <input type="checkbox" id="educationalModeToggle" checked />
+                  <span class="switch-slider"></span>
+                  <span class="switch-label">Step-by-step explanations enabled</span>
+                </label>
+              </div>
+
+              <div class="control-block">
+                <label class="field-label">Beginner Walkthrough</label>
+                <label class="switch-control">
+                  <input type="checkbox" id="walkthroughModeToggle" checked />
+                  <span class="switch-slider"></span>
+                  <span class="switch-label">Show guided beginner instructions</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel glass" id="walkthroughSection">
+            <div class="panel-header">
+              <h3>Guided Beginner Walkthrough</h3>
+              <span class="status-chip">Step Guidance</span>
+            </div>
+
+            <div class="walkthrough-topbar">
+              <div class="walkthrough-progress-box">
+                <span class="meta-label">Progress</span>
+                <span id="walkthroughProgress" class="meta-value">1 / 1</span>
+              </div>
+
+              <div class="walkthrough-progress-box">
+                <span class="meta-label">Current Focus</span>
+                <span id="walkthroughFocus" class="meta-value">Getting Started</span>
+              </div>
+
+              <div class="mini-actions">
+                <button id="walkthroughPrevBtn" class="ghost-btn" type="button">Previous Tip</button>
+                <button id="walkthroughNextBtn" class="ghost-btn" type="button">Next Tip</button>
+                <button id="walkthroughResetBtn" class="ghost-btn" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div id="walkthroughContent" class="walkthrough-content">
+              <div class="placeholder-explanation">
+                Select an algorithm to begin the guided walkthrough.
+              </div>
+            </div>
+          </section>
+
+          <section class="panel glass">
+            <div class="panel-header">
+              <h3>Encryption / Decryption Workspace</h3>
+              <span class="status-chip">Workspace</span>
+            </div>
+
+            <div class="workspace-grid enhanced-workspace">
+              <div class="workspace-box input-zone">
+                <label class="field-label" for="inputText">Plaintext / Ciphertext Input</label>
+                <textarea
+                  id="inputText"
+                  class="field-control large-area strong-focus"
+                  placeholder="Enter plaintext or ciphertext here..."
+                ></textarea>
+              </div>
+
+              <div class="workspace-box output-zone">
+                <label class="field-label" for="outputText">Output Result</label>
+                <textarea
+                  id="outputText"
+                  class="field-control large-area strong-focus"
+                  readonly
+                  placeholder="The processed result will appear here..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="keys-section highlighted-keys">
+              <h4>Algorithm Parameters / Keys</h4>
+              <div id="keyInputsContainer" class="key-groups">
+                <!-- Caesar -->
+                <div class="key-set active" data-algo="caesar">
+                  <label class="field-label" for="caesarShift">Shift Value</label>
+                  <input type="number" id="caesarShift" class="field-control" min="0" max="25" value="3" />
+                </div>
+
+                <!-- Monoalphabetic -->
+                <div class="key-set" data-algo="monoalphabetic">
+                  <label class="field-label" for="monoKey">Substitution Alphabet</label>
+                  <input type="text" id="monoKey" class="field-control" maxlength="26" placeholder="Example: QWERTYUIOPASDFGHJKLZXCVBNM" />
+                </div>
+
+                <!-- Affine -->
+                <div class="key-set" data-algo="affine">
+                  <div class="split-fields">
+                    <div>
+                      <label class="field-label" for="affineA">a Value</label>
+                      <input type="number" id="affineA" class="field-control" value="5" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="affineB">b Value</label>
+                      <input type="number" id="affineB" class="field-control" value="8" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Playfair -->
+                <div class="key-set" data-algo="playfair">
+                  <label class="field-label" for="playfairKey">Keyword</label>
+                  <input type="text" id="playfairKey" class="field-control" placeholder="Enter Playfair keyword" />
+                </div>
+
+                <!-- Vigenere -->
+                <div class="key-set" data-algo="vigenere">
+                  <label class="field-label" for="vigenereKey">Keyword</label>
+                  <input type="text" id="vigenereKey" class="field-control" placeholder="Enter Vigenère keyword" />
+                </div>
+
+                <!-- Hill -->
+                <div class="key-set" data-algo="hill">
+                  <label class="field-label" for="hillKey">Matrix Key</label>
+                  <input type="text" id="hillKey" class="field-control" placeholder="Example: 3 3; 2 5" />
+                  <small class="field-help">Supports 2×2 or 3×3 invertible matrices in this educational version.</small>
+                </div>
+
+                <!-- Rail Fence -->
+                <div class="key-set" data-algo="railfence">
+                  <label class="field-label" for="railFenceRails">Number of Rails</label>
+                  <input type="number" id="railFenceRails" class="field-control" min="2" value="3" />
+                </div>
+
+                <!-- Columnar -->
+                <div class="key-set" data-algo="columnar">
+                  <label class="field-label" for="columnarKey">Keyword</label>
+                  <input type="text" id="columnarKey" class="field-control" placeholder="Enter columnar keyword" />
+                </div>
+
+                <!-- DES -->
+                <div class="key-set" data-algo="des">
+                  <label class="field-label" for="desKey">Secret Key</label>
+                  <input type="text" id="desKey" class="field-control" placeholder="Educational DES demo key" />
+                </div>
+
+                <!-- 3DES -->
+                <div class="key-set" data-algo="3des">
+                  <label class="field-label" for="tripleDesKey">Secret Key</label>
+                  <input type="text" id="tripleDesKey" class="field-control" placeholder="Educational 3DES demo key" />
+                </div>
+
+                <!-- AES -->
+                <div class="key-set" data-algo="aes">
+                  <label class="field-label" for="aesKey">Secret Key</label>
+                  <input type="text" id="aesKey" class="field-control" placeholder="AES password / secret" />
+                </div>
+
+                <!-- RC4 -->
+                <div class="key-set" data-algo="rc4">
+                  <label class="field-label" for="rc4Key">Secret Key</label>
+                  <input type="text" id="rc4Key" class="field-control" placeholder="RC4 key" />
+                </div>
+
+                <!-- RSA -->
+                <div class="key-set" data-algo="rsa">
+                  <div class="split-fields">
+                    <div>
+                      <label class="field-label" for="rsaPublicKey">Public Key (e,n)</label>
+                      <input type="text" id="rsaPublicKey" class="field-control" placeholder="17,3233" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="rsaPrivateKey">Private Key (d,n)</label>
+                      <input type="text" id="rsaPrivateKey" class="field-control" placeholder="2753,3233" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ElGamal -->
+                <div class="key-set" data-algo="elgamal">
+                  <div class="split-fields three-fields">
+                    <div>
+                      <label class="field-label" for="elgamalP">Prime p</label>
+                      <input type="text" id="elgamalP" class="field-control" placeholder="Prime p" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="elgamalG">Generator g</label>
+                      <input type="text" id="elgamalG" class="field-control" placeholder="Generator g" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="elgamalY">Public y / optional x</label>
+                      <input type="text" id="elgamalY" class="field-control" placeholder="y or y,x" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ECC -->
+                <div class="key-set" data-algo="ecc">
+                  <label class="field-label" for="eccParams">Curve Parameters</label>
+                  <textarea
+                    id="eccParams"
+                    class="field-control mid-area"
+                    placeholder="Example: p=97; a=2; b=3; G=3,6; Q=80,10; d=7; k=9"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="encryptBtn" class="primary-btn" type="button">Encrypt</button>
+              <button id="decryptBtn" class="secondary-btn" type="button">Decrypt</button>
+              <button id="tryExampleBtn" class="ghost-btn" type="button">Try Example</button>
+              <button id="generateKeysBtn" class="ghost-btn" type="button">Generate Keys / Parameters</button>
+              <button id="useOutputAsInputBtn" class="ghost-btn" type="button">Use Last Output</button>
+              <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+              <button id="copyOutputBtn" class="accent-btn" type="button">Copy Output</button>
+            </div>
+
+            <div class="result-meta">
+              <div class="meta-box">
+                <span class="meta-label">Operation Status</span>
+                <span id="operationStatus" class="meta-value">Waiting</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Output Length</span>
+                <span id="characterCount" class="meta-value">0</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Selected Mode</span>
+                <span id="currentModeLabel" class="meta-value">Encrypt</span>
+              </div>
+            </div>
+
+            <div id="validationFeedback" class="validation-feedback hidden"></div>
+
+            <div class="inline-guidance-box">
+              <strong>Output Format Hint</strong>
+              <p id="outputFormatHint">
+                This box explains what the generated output looks like and what format is expected if you want to decrypt it later.
+              </p>
+            </div>
+
+            <div class="summary-box">
+              <h4>Quick Summary</h4>
+              <ul id="quickSummaryList">
+                <li>Choose an algorithm card or use the selector.</li>
+                <li>Enter text and keys, then run encryption or decryption.</li>
+                <li>Educational Mode explains formulas, steps, and examples.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="panel glass">
+            <div class="panel-header">
+              <h3>Formula Section</h3>
+              <span class="status-chip">Mathematics</span>
+            </div>
+
+            <div class="formula-grid improved-formulas">
+              <div class="formula-card">
+                <h4>Encryption Formula</h4>
+                <div class="math-formula" id="encryptionFormula">E(x) = (x + k) mod 26</div>
+              </div>
+
+              <div class="formula-card">
+                <h4>Decryption Formula</h4>
+                <div class="math-formula" id="decryptionFormula">D(x) = (x - k) mod 26</div>
+              </div>
+
+              <div class="formula-card full-span">
+                <h4>Variable Meaning</h4>
+                <div id="formulaVariables">
+                  <p><strong>x</strong> represents the alphabet index and <strong>k</strong> is the key or shift value.</p>
+                </div>
+              </div>
+
+              <div class="formula-card full-span">
+                <h4>Worked Example</h4>
+                <div id="workedExample">
+                  <p><strong>Plaintext:</strong> HELLO</p>
+                  <p><strong>Key:</strong> Shift = 3</p>
+                  <p><strong>Ciphertext:</strong> KHOOR</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel glass">
+            <div class="panel-header">
+              <h3>Algorithm Solving / Computation Steps</h3>
+              <span class="status-chip">Workflow Logic</span>
+            </div>
+
+            <div id="algorithmWorkflowPanel" class="process-explanation-panel">
+              <div class="placeholder-explanation">
+                This panel will explain how the selected algorithm works conceptually — including how classical ciphers transform symbols, how modern symmetric systems process blocks or keystreams, and how public-key systems use mathematical parameters.
+              </div>
+            </div>
+          </section>
+
+          <section class="panel glass">
+            <div class="panel-header">
+              <h3>Step-by-Step Visualization</h3>
+              <span class="status-chip">Interactive Learning</span>
+            </div>
+
+            <div class="visualization-topbar">
+              <div class="visualization-stat">
+                <span class="meta-label">Current Step</span>
+                <span id="visualStepCounter" class="meta-value">0 / 0</span>
+              </div>
+              <div class="visualization-stat">
+                <span class="meta-label">Visualization Type</span>
+                <span id="visualizationType" class="meta-value">Awaiting Input</span>
+              </div>
+              <div class="mini-actions">
+                <button id="stepPrevBtn" class="ghost-btn" type="button">Previous Step</button>
+                <button id="stepNextBtn" class="ghost-btn" type="button">Next Step</button>
+                <button id="stepAutoBtn" class="ghost-btn" type="button">Auto Play</button>
+              </div>
+            </div>
+
+            <div id="teachingOverlayPanel" class="teaching-overlay-panel">
+              <div class="placeholder-explanation">
+                Animated alphabet, matrix, and transformation overlays will appear here to explain how the selected algorithm works.
+              </div>
+            </div>
+
+            <div id="visualizationStage" class="visualization-stage"></div>
+            <div id="stepVisualization" class="step-list"></div>
+          </section>
+
+          <section class="panel glass">
+            <div class="panel-header">
+              <h3>Step-by-Step Explanation</h3>
+              <span class="status-chip">Guided Process</span>
+            </div>
+
+            <div id="processExplanationPanel" class="process-explanation-panel">
+              <div class="placeholder-explanation">
+                Run encryption or decryption to see a guided explanation of how the algorithm produced the result.
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="playground-side">
+          <section class="panel glass">
+            <div class="panel-header">
+              <h3>Selected Algorithm Snapshot</h3>
+              <span class="status-chip">Current</span>
+            </div>
+
+            <div class="meta-grid compact-grid">
+              <div class="meta-box">
+                <span class="meta-label">Category</span>
+                <span class="meta-value" id="selectedCategory">Classical Cryptography</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Type</span>
+                <span class="meta-value" id="selectedType">Substitution Cipher</span>
+              </div>
+            </div>
+
+            <div class="difficulty-card">
+              <div class="difficulty-head">
+                <h4>Difficulty Meter</h4>
+                <span id="difficultyLabel">Beginner</span>
+              </div>
+              <div class="difficulty-bar">
+                <div id="difficultyFill" class="difficulty-fill level-1"></div>
+              </div>
+              <p id="difficultyDescription">
+                Good for learning simple substitution and modular arithmetic.
+              </p>
+            </div>
+
+            <div class="algorithm-preview">
+              <h4 id="algorithmPreviewTitle">Caesar Cipher</h4>
+              <p id="algorithmPreviewText">
+                A fixed-shift substitution cipher where each letter moves through the alphabet.
+              </p>
+            </div>
+
+            <div class="strength-card">
+              <div class="strength-head">
+                <h4>Security Strength Indicator</h4>
+                <span id="securityStrengthLabel">Very Weak</span>
+              </div>
+              <div class="strength-meter">
+                <div id="securityStrengthFill" class="strength-fill strength-1"></div>
+              </div>
+              <p id="securityStrengthHint">
+                This algorithm is mainly educational and offers little or no real-world security.
+              </p>
+            </div>
+          </section>
+
+          <section class="panel glass">
+            <div class="panel-header">
+              <h3>Input Guidance</h3>
+              <span class="status-chip">How to Use</span>
+            </div>
+
+            <div class="guidance-grid">
+              <div class="guidance-item">
+                <h4>Allowed Input</h4>
+                <p id="guidancePlaintext">
+                  This section explains what kind of plaintext or ciphertext is accepted.
+                </p>
+              </div>
+
+              <div class="guidance-item">
+                <h4>Key / Parameters</h4>
+                <p id="guidanceKey">
+                  This section explains what key format or algorithm parameters are required.
+                </p>
+              </div>
+
+              <div class="guidance-item">
+                <h4>Constraints</h4>
+                <p id="guidanceConstraints">
+                  This section explains numeric ranges, matrix rules, prime-number requirements, and other limits.
+                </p>
+              </div>
+
+              <div class="guidance-item">
+                <h4>Handling of Spaces / Symbols</h4>
+                <p id="guidanceHandling">
+                  This section explains how spaces, punctuation, digits, or unsupported characters are treated.
+                </p>
+              </div>
+            </div>
+
+            <div class="inline-guidance-box">
+              <strong>Suggested Example</strong>
+              <p id="guidanceExample">
+                Press “Try Example” to automatically load a valid sample for the selected algorithm.
+              </p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Attack Simulator View
+         ===================================================== -->
+    <section id="attacksView" class="app-view">
+      <div class="section-heading">
+        <h2>Attack Simulator</h2>
+        <p>Observe how weak cryptographic systems can be analyzed or broken through brute force, frequency analysis, and structural attacks.</p>
+      </div>
+
+      <div class="tools-grid tools-grid-attack">
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Attack Simulation Console</h3>
+            <span class="status-chip alert">Security Lab</span>
+          </div>
+
+          <label class="field-label" for="attackMode">Attack Type</label>
+          <select id="attackMode" class="field-control">
+            <option value="bruteforce-caesar">Brute Force Caesar</option>
+            <option value="frequency-analysis">Frequency Analysis</option>
+            <option value="known-plaintext">Known Plaintext Demonstration</option>
+            <option value="keyword-weakness">Keyword Weakness Demonstration</option>
+          </select>
+
+          <button id="runAttackBtn" class="danger-btn" type="button">Run Attack Simulation</button>
+
+          <div id="attackResults" class="tool-output">
+            <p class="placeholder-text">Attack explanations, generated outputs, and weakness demonstrations will appear here.</p>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Frequency Analysis Tool</h3>
+            <span class="status-chip">Analysis</span>
+          </div>
+
+          <label class="field-label" for="frequencyInput">Input for Frequency Analysis</label>
+          <textarea id="frequencyInput" class="field-control mid-area" placeholder="Paste or type text here..."></textarea>
+
+          <button id="analyzeFrequencyBtn" class="secondary-btn" type="button">Analyze Frequency</button>
+
+          <div class="chart-panel">
+            <canvas id="frequencyCanvas" width="760" height="300"></canvas>
+          </div>
+
+          <div id="frequencySummary" class="tool-output">
+            <p class="placeholder-text">Letter frequency results will appear here.</p>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Brute Force Demonstration</h3>
+            <span class="status-chip alert">Weak Cipher Demo</span>
+          </div>
+
+          <label class="field-label" for="bruteforceInput">Ciphertext</label>
+          <textarea id="bruteforceInput" class="field-control mid-area" placeholder="Enter Caesar ciphertext..."></textarea>
+
+          <button id="bruteforceBtn" class="danger-btn" type="button">Run Brute Force</button>
+
+          <div id="bruteforceResults" class="tool-output scroll-output">
+            <p class="placeholder-text">All possible Caesar shifts will appear here.</p>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Attack Learning Notes</h3>
+            <span class="status-chip">Education</span>
+          </div>
+
+          <div class="process-explanation-panel">
+            <div class="explanation-step">
+              <div class="explanation-index">1</div>
+              <div class="explanation-content">
+                <h4>Brute Force</h4>
+                <p>Try every possible key until a meaningful result is found. Very effective against small-key classical ciphers.</p>
+              </div>
+            </div>
+
+            <div class="explanation-step">
+              <div class="explanation-index">2</div>
+              <div class="explanation-content">
+                <h4>Frequency Analysis</h4>
+                <p>Compare ciphertext symbol frequencies against normal language frequencies to infer the underlying substitution.</p>
+              </div>
+            </div>
+
+            <div class="explanation-step">
+              <div class="explanation-index">3</div>
+              <div class="explanation-content">
+                <h4>Known Plaintext</h4>
+                <p>If an attacker knows some plaintext and matching ciphertext, key structure may be recovered directly.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Key Exchange View
+         ===================================================== -->
+    <section id="keyExchangeView" class="app-view">
+      <div class="section-heading">
+        <h2>Key Exchange Laboratory</h2>
+        <p>Study how two parties derive a shared secret without directly sending the secret itself.</p>
+      </div>
+
+      <div class="tools-grid">
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Diffie–Hellman Key Exchange</h3>
+            <span class="status-chip badge-blue">Animated Demo</span>
+          </div>
+
+          <div class="split-fields three-fields">
+            <div>
+              <label class="field-label" for="dhPrime">Prime p</label>
+              <input type="number" id="dhPrime" class="field-control" value="23" />
+            </div>
+            <div>
+              <label class="field-label" for="dhGenerator">Generator g</label>
+              <input type="number" id="dhGenerator" class="field-control" value="5" />
+            </div>
+            <div>
+              <label class="field-label" for="dhSpeed">Animation Speed</label>
+              <select id="dhSpeed" class="field-control">
+                <option value="slow">Slow</option>
+                <option value="normal" selected>Normal</option>
+                <option value="fast">Fast</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="split-fields">
+            <div>
+              <label class="field-label" for="dhAlicePrivate">Alice Private a</label>
+              <input type="number" id="dhAlicePrivate" class="field-control" value="6" />
+            </div>
+            <div>
+              <label class="field-label" for="dhBobPrivate">Bob Private b</label>
+              <input type="number" id="dhBobPrivate" class="field-control" value="15" />
+            </div>
+          </div>
+
+          <div id="dhGuidanceBox" class="inline-guidance-box">
+            <strong>Diffie–Hellman Input Guidance</strong>
+            <p>
+              Use a prime modulus p, a generator g modulo p, and private integers a and b.
+              Example: p = 23, g = 5, a = 6, b = 15.
+            </p>
+          </div>
+
+          <div id="dhValidationFeedback" class="validation-feedback hidden"></div>
+
+          <div class="action-row">
+            <button id="dhGenerateBtn" class="ghost-btn" type="button">Generate Parameters</button>
+            <button id="dhStartBtn" class="primary-btn" type="button">Start Animation</button>
+            <button id="dhNextBtn" class="secondary-btn" type="button">Next Phase</button>
+            <button id="dhResetBtn" class="ghost-btn" type="button">Reset</button>
+          </div>
+
+          <div id="dhAnimationBoard" class="dh-board enhanced-dh-board">
+            <div class="dh-party alice">
+              <h4>Alice</h4>
+              <div class="dh-value"><span>Private:</span> <strong id="dhAlicePrivateView">a = 6</strong></div>
+              <div class="dh-value"><span>Public:</span> <strong id="dhAlicePublicView">A = ?</strong></div>
+            </div>
+
+            <div class="dh-channel">
+              <div class="dh-public-line"></div>
+              <div class="dh-arrow-flow dh-arrow-left"></div>
+              <div class="dh-arrow-flow dh-arrow-right"></div>
+              <div id="dhExchangeMessage" class="dh-message">Public values will be exchanged here.</div>
+            </div>
+
+            <div class="dh-party bob">
+              <h4>Bob</h4>
+              <div class="dh-value"><span>Private:</span> <strong id="dhBobPrivateView">b = 15</strong></div>
+              <div class="dh-value"><span>Public:</span> <strong id="dhBobPublicView">B = ?</strong></div>
+            </div>
+          </div>
+
+          <div class="dh-results-grid">
+            <div class="meta-box">
+              <span class="meta-label">Alice Formula</span>
+              <span id="dhFormulaA" class="meta-value">A = g^a mod p</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Bob Formula</span>
+              <span id="dhFormulaB" class="meta-value">B = g^b mod p</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Shared Secret</span>
+              <span id="dhSharedSecret" class="meta-value">Not computed</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Key Exchange Solving Steps</h3>
+            <span class="status-chip">Mathematical Workflow</span>
+          </div>
+
+          <div class="process-explanation-panel">
+            <div class="explanation-step">
+              <div class="explanation-index">1</div>
+              <div class="explanation-content">
+                <h4>Choose Public Parameters</h4>
+                <p>Select a prime modulus <strong>p</strong> and a generator <strong>g</strong>. These values may be shared publicly.</p>
+              </div>
+            </div>
+
+            <div class="explanation-step">
+              <div class="explanation-index">2</div>
+              <div class="explanation-content">
+                <h4>Choose Private Values</h4>
+                <p>Alice chooses private value <strong>a</strong> and Bob chooses private value <strong>b</strong>. These stay secret.</p>
+              </div>
+            </div>
+
+            <div class="explanation-step">
+              <div class="explanation-index">3</div>
+              <div class="explanation-content">
+                <h4>Compute Public Values</h4>
+                <p>Alice computes <strong>A = g^a mod p</strong> and Bob computes <strong>B = g^b mod p</strong>.</p>
+              </div>
+            </div>
+
+            <div class="explanation-step">
+              <div class="explanation-index">4</div>
+              <div class="explanation-content">
+                <h4>Exchange A and B Publicly</h4>
+                <p>The public values are exchanged over an open channel. The private values are never sent.</p>
+              </div>
+            </div>
+
+            <div class="explanation-step">
+              <div class="explanation-index">5</div>
+              <div class="explanation-content">
+                <h4>Derive the Same Shared Secret</h4>
+                <p>Alice computes <strong>B^a mod p</strong> and Bob computes <strong>A^b mod p</strong>. Both obtain the same shared secret.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Security Analysis View
+         ===================================================== -->
+    <section id="securityView" class="app-view">
+      <div class="section-heading">
+        <h2>Security Analysis & Educational Theory</h2>
+        <p>Explore the mathematical meaning, process, applications, limitations, and vulnerabilities of the selected algorithm.</p>
+      </div>
+
+      <div class="security-analysis-layout">
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Security Information Panel</h3>
+            <span class="status-chip alert">Security Focus</span>
+          </div>
+
+          <div class="security-summary-grid">
+            <div class="meta-box">
+              <span class="meta-label">Key Size</span>
+              <span id="securityKeySize" class="meta-value">Very Small</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Block Size</span>
+              <span id="securityBlockSize" class="meta-value">N/A</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Security Level</span>
+              <span id="securityLevel" class="meta-value">Very Low</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Current Status</span>
+              <span id="securityStatus" class="meta-value">Educational Only</span>
+            </div>
+          </div>
+
+          <div class="security-warning-panel strong-warning-panel">
+            <h4>Security Warning</h4>
+            <p id="securityNote">
+              This algorithm is helpful for learning but should not be used for modern sensitive communications.
+            </p>
+            <div id="securityWarningList" class="warning-pill-wrap"></div>
+          </div>
+
+          <div class="security-compare-panel">
+            <h4>Comparative Security Notes</h4>
+            <div id="securityCompareNotes">
+              <p>Comparative security notes will appear here for the selected algorithm.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Educational Information</h3>
+            <span class="status-chip">Structured Learning</span>
+          </div>
+
+          <div class="edu-accordion-group">
+            <details class="edu-accordion" open>
+              <summary>Definition, Type, Category, and Historical Background</summary>
+              <div class="edu-accordion-body">
+                <h4 id="theoryTitle">Caesar Cipher</h4>
+
+                <div class="theory-block">
+                  <h5>Definition</h5>
+                  <p id="theoryDefinition">The Caesar cipher shifts each plaintext letter by a fixed number of alphabet positions.</p>
+                </div>
+
+                <div class="two-col-stack">
+                  <div class="theory-block">
+                    <h5>Type of Cipher</h5>
+                    <p id="theoryType">Substitution Cipher</p>
+                  </div>
+
+                  <div class="theory-block">
+                    <h5>Category</h5>
+                    <p id="theoryCategory">Classical Cryptography</p>
+                  </div>
+                </div>
+
+                <div class="theory-block">
+                  <h5>Historical Background</h5>
+                  <p id="theoryHistory">Historically associated with Julius Caesar and one of the best known classical ciphers.</p>
+                </div>
+              </div>
+            </details>
+
+            <details class="edu-accordion" open>
+              <summary>Encryption and Decryption Process</summary>
+              <div class="edu-accordion-body">
+                <div class="theory-block">
+                  <h5>Step-by-Step Encryption</h5>
+                  <div id="theoryEncryptionSteps"></div>
+                </div>
+
+                <div class="theory-block">
+                  <h5>Step-by-Step Decryption</h5>
+                  <div id="theoryDecryptionSteps"></div>
+                </div>
+              </div>
+            </details>
+
+            <details class="edu-accordion" open>
+              <summary>Mathematical Explanation and Detailed Example</summary>
+              <div class="edu-accordion-body">
+                <div class="theory-block">
+                  <h5>Mathematical Explanation</h5>
+                  <p id="mathExplanation">Mathematical reasoning will appear here.</p>
+                </div>
+
+                <div class="theory-block">
+                  <h5>Detailed Example</h5>
+                  <div id="detailedExampleBox">
+                    <p>Detailed worked examples will appear here.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="edu-accordion" open>
+              <summary>Advantages, Limitations, and Security Issues</summary>
+              <div class="edu-accordion-body">
+                <div class="theory-block">
+                  <h5>Advantages</h5>
+                  <ul id="advantagesList"></ul>
+                </div>
+
+                <div class="theory-block">
+                  <h5>Limitations</h5>
+                  <ul id="limitationsList"></ul>
+                </div>
+
+                <div class="theory-block">
+                  <h5>Security Issues</h5>
+                  <ul id="securityIssuesList"></ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="edu-accordion" open>
+              <summary>Applications and Additional Notes</summary>
+              <div class="edu-accordion-body">
+                <div class="theory-block">
+                  <h5>Real-World Applications</h5>
+                  <p id="realWorldApplications">Application details will appear here.</p>
+                </div>
+
+                <div class="theory-block">
+                  <h5>Algorithm Notes</h5>
+                  <div id="algorithmNotesBox">
+                    <p>Practical notes and implementation remarks will appear here.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Comparison View
+         ===================================================== -->
+    <section id="comparisonView" class="app-view">
+      <div class="section-heading">
+        <h2>Comparison Matrix</h2>
+        <p>Compare outputs, security levels, and practical use cases across multiple algorithms.</p>
+      </div>
+
+      <div class="comparison-layout">
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Compare Algorithms Mode</h3>
+            <span class="status-chip">Comparison Tool</span>
+          </div>
+
+          <label class="field-label" for="compareInput">Input Message</label>
+          <textarea id="compareInput" class="field-control mid-area" placeholder="Enter a message to compare across selected algorithms..."></textarea>
+
+          <div class="checkbox-grid compare-options">
+            <label><input type="checkbox" value="caesar" checked /> Caesar</label>
+            <label><input type="checkbox" value="affine" /> Affine</label>
+            <label><input type="checkbox" value="vigenere" checked /> Vigenère</label>
+            <label><input type="checkbox" value="railfence" /> Rail Fence</label>
+            <label><input type="checkbox" value="columnar" /> Columnar</label>
+            <label><input type="checkbox" value="aes" checked /> AES</label>
+            <label><input type="checkbox" value="rsa" /> RSA</label>
+          </div>
+
+          <button id="compareBtn" class="primary-btn" type="button">Compare Algorithms</button>
+
+          <div id="compareResults" class="tool-output">
+            <p class="placeholder-text">Comparison outputs will appear here.</p>
+          </div>
+        </section>
+
+        <section class="panel glass">
+          <div class="panel-header">
+            <h3>Security Comparison Matrix</h3>
+            <span class="status-chip">Reference</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="comparison-table comparison-table-enhanced" id="securityMatrixTable">
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Type</th>
+                  <th>Security</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Caesar</td><td>Classical</td><td class="sec-low">Very Low</td><td class="sec-broken">Broken</td></tr>
+                <tr><td>Monoalphabetic</td><td>Classical</td><td class="sec-low">Low</td><td class="sec-broken">Broken</td></tr>
+                <tr><td>Vigenère</td><td>Classical</td><td class="sec-low">Low</td><td class="sec-historic">Historical</td></tr>
+                <tr><td>DES</td><td>Symmetric</td><td class="sec-low">Low</td><td class="sec-warning">Deprecated</td></tr>
+                <tr><td>3DES</td><td>Symmetric</td><td class="sec-medium">Legacy</td><td class="sec-warning">Deprecated</td></tr>
+                <tr><td>AES</td><td>Symmetric</td><td class="sec-high">High</td><td class="sec-modern">Recommended</td></tr>
+                <tr><td>RSA</td><td>Asymmetric</td><td class="sec-high">High*</td><td class="sec-modern">Still Used</td></tr>
+                <tr><td>ECC</td><td>Asymmetric</td><td class="sec-high">High*</td><td class="sec-modern">Recommended</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">*Assuming proper key sizes, safe parameters, standard padding, and standards-compliant implementation.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       Glossary Modal
+       ===================================================== -->
+  <div id="glossaryModal" class="glossary-modal hidden" aria-hidden="true">
+    <div class="glossary-backdrop" id="glossaryBackdrop"></div>
+
+    <div class="glossary-dialog glass" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+      <div class="glossary-header">
+        <div>
+          <h2 id="glossaryTitle">Cryptography Glossary</h2>
+          <p>Search common cryptographic terms, symbols, and concepts.</p>
+        </div>
+
+        <button id="closeGlossaryBtn" class="icon-button" type="button" aria-label="Close glossary">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="glossary-toolbar">
+        <input
+          type="text"
+          id="glossarySearch"
+          class="field-control"
+          placeholder="Search terms such as plaintext, modulus, key exchange, nonce..."
+        />
+      </div>
+
+      <div id="glossaryList" class="glossary-list"></div>
+    </div>
+  </div>
+
+  <footer class="app-footer glass">
+    <p>
+      Interactive Cryptography Lab — a browser-based educational cryptography environment for theory, mathematics, visualization, attacks, comparison, and guided learning.
+    </p>
+  </footer>
+
+  <!-- MathJax configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <!-- App scripts -->
+  <script src="theory-data.js"></script>
+  <script src="algorithms.js"></script>
+  <script src="visualizations.js"></script>
+  <script src="app.js"></script>
+  <script src="learning-enhancements.js"></script>
+  <script src="ux-math-enhancements.js"></script>
+  <script src="guided-learning.js"></script>
+</body>
+</html>
